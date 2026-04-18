@@ -71,3 +71,9 @@ ProjectSettings/ProjectVersion.txt
 
 # 特定于这个项目的忽略规则
 # 如果你有其他需要忽略的文件或目录，可以添加在这里
+
+# Trae AI工具相关文件
+.trae/
+
+# 特定类型的解决方案文件
+*.slnx
