@@ -1,0 +1,73 @@
+# Unity临时文件和生成文件
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# 自动生成的VS/Mono项目文件
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+
+# Unity3D生成的文件
+*.apk
+*.unitypackage
+*.app
+
+# 缓存目录
+.cache/
+*.cache
+
+# 其他
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 不要忽略.meta文件！这些文件非常重要
+# *.meta
+
+# 不要忽略Assets/和ProjectSettings/目录
+# !Assets/
+# !ProjectSettings/
+
+# 包管理 - 只保留manifest.json
+[Pp]ackages/packages-lock.json
+*/[Pp]ackages/*.json
+!*/[Pp]ackages/manifest.json
+
+# Visual Studio临时文件
+.vs/
+*.swp
+*~
+
+# JetBrains Rider IDE文件
+.idea/
+*.iws
+
+# Unity Asset Store下载
+[Uu]nity [Pp]ackage [Mm]anager/
+AssetStoreTools*
+
+# 自动生成的MonoBehaviours
+*.orig
+
+# Unity Collaborate缓存
+[Uu]nity[cC]ollaborate/
+
+# Unity项目版本信息
+ProjectSettings/ProjectVersion.txt
+
+# 特定于这个项目的忽略规则
+# 如果你有其他需要忽略的文件或目录，可以添加在这里
