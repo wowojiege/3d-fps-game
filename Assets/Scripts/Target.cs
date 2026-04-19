@@ -1,30 +1,29 @@
 using UnityEngine;
 
 // 靶子脚本 - 负责靶子的行为和状态
-// 核心逻辑：处理被击中效果、掉落检测和自动重生
 public class Target : MonoBehaviour
 {
     [Header("效果设置")]
-    public Color hitColor = Color.red;     // 被击中时的颜色：红色提供明显的视觉反馈
-    public float flashDuration = 0.2f;     // 闪烁持续时间：0.2f是短暂且明显的视觉效果
+    public Color hitColor = Color.red;     // 被击中时的颜色
+    public float flashDuration = 0.2f;     // 闪烁持续时间
 
     [Header("重生设置")]
-    public float fallThreshold = -5f;      // 掉落阈值：-5f确保靶子在明显掉落时才触发重生
-    public float respawnHeight = 3f;       // 重生高度：3f确保新生成的靶子从空中落下，增加游戏趣味性
+    public float fallThreshold = -5f;      // 掉落阈值
+    public float respawnHeight = 3f;       // 重生高度
 
     [Header("分数设置")]
-    public int scoreOnHit = 10;            // 击中得分：10分是合理的奖励值，鼓励玩家射击
+    public int scoreOnHit = 10;            // 击中得分
 
     [HideInInspector]
-    public int spawnIndex;                 // 生成索引：用于GameManager识别需要重生的靶子
+    public int spawnIndex;                 // 生成索引
 
-    private Renderer _renderer;            // 渲染器：用于修改靶子的颜色
-    private Color _originalColor;          // 原始颜色：用于恢复靶子的初始颜色
-    private float _flashTimer;             // 闪烁计时器：控制颜色恢复的时间
-    private bool _isFlashing;              // 是否正在闪烁：标记靶子是否处于被击中状态
+    private Renderer _renderer;            // 渲染器
+    private Color _originalColor;          // 原始颜色
+    private float _flashTimer;             // 闪烁计时器
+    private bool _isFlashing;              // 是否正在闪烁
 
-    private Rigidbody _rb;                 // 刚体：用于处理物理效果
-    private Vector3 _initialPosition;      // 初始位置：用于本地重生时的位置参考
+    private Rigidbody _rb;                 // 刚体
+    private Vector3 _initialPosition;      // 初始位置
 
     // 游戏启动时调用
     void Awake()
@@ -53,11 +52,9 @@ public class Target : MonoBehaviour
         // 处理闪烁效果
         if (_isFlashing)
         {
-            // 减少闪烁计时器
             _flashTimer -= Time.deltaTime;
             if (_flashTimer <= 0)
             {
-                // 闪烁结束，恢复原始颜色
                 _isFlashing = false;
                 if (_renderer != null)
                 {
@@ -93,7 +90,6 @@ public class Target : MonoBehaviour
     // 检查是否掉落
     void CheckFallOff()
     {
-        // 当靶子位置低于掉落阈值时触发重生
         if (transform.position.y < fallThreshold)
         {
             RespawnImmediately();
@@ -111,10 +107,9 @@ public class Target : MonoBehaviour
         else
         {
             // 否则使用本地重生
-            // 从初始位置上方重生，模拟掉落效果
             transform.position = new Vector3(_initialPosition.x, _initialPosition.y + respawnHeight, _initialPosition.z);
 
-            // 重置速度：确保新生成的靶子没有初始速度
+            // 重置速度
             if (_rb != null)
             {
                 _rb.linearVelocity = Vector3.zero;
